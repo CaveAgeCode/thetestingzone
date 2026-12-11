@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#081424" />
+  <meta name="description" content="A considered collection of bespoke objects and heirloom instruments, designed with purpose and crafted for permanence." />
+  <title>AURELIA VALE — Sovereign Objects of Distinction</title>
+
+  <!-- Google Fonts: Cinzel (Regal Inscription), Cormorant Garamond (Editorial Serif), Plus Jakarta Sans (Clean Modern UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & VELVET ROYAL PALETTE
+       Centered symmetry, soft ambient gold luminescence, and refined radii
+       ========================================================================== */
+    :root {
+      /* Deep Velvet Blues & Obsidian */
+      --navy-deep: #081424;
+      --navy-rich: #0E213A;
+      --navy-elevated: #142B47;
+      --obsidian: #050B14;
+
+      /* Luminous Champagne & Engraved Golds */
+      --gold-primary: #D4B26A;
+      --gold-light: #EFE0B9;
+      --gold-deep: #967332;
+      --gold-gradient: linear-gradient(135deg, #F5E8C7 0%, #D4B26A 50%, #A6823E 100%);
+
+      /* Silky Ivory & Alabaster Neutrals */
+      --paper: #FBF9F5;
+      --ivory: #F4F0E8;
+      --stone: #E6E0D4;
+      --ink: #132235;
+      --slate-muted: #646E7A;
+      --slate-light: #BCC6D2;
+
+      /* Subtle Hairlines & Soft Shadows */
+      --line-gold: rgba(212, 178, 106, 0.24);
+      --line-dark: rgba(19, 34, 53, 0.09);
+      --shadow-soft: 0 24px 60px rgba(5, 11, 20, 0.12);
+      --shadow-royal: 0 30px 80px rgba(4, 9, 17, 0.45);
+
+      /* Typography */
+      --font-display: 'Cinzel', serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
+
+      /* Layout & Smooth Motion */
+      --max: 1180px;
+      --radius-sm: 6px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       2. RESET & SMOOTH BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--navy-deep);
+    }
+
+    body {
+      color: var(--ink);
+      background-color: var(--paper);
+      font-family: var(--font-sans);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+
+    .container {
+      width: min(var(--max), calc(100% - 56px));
+      margin: 0 auto;
+    }
+
+    /* ==========================================================================
+       3. SYMMETRICAL TYPOGRAPHY & ORNAMENTS
+       ========================================================================== */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      color: var(--gold-deep);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before,
+    .eyebrow::after {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, currentColor);
+    }
+
+    .eyebrow::after {
+      background: linear-gradient(90deg, currentColor, transparent);
+    }
+
+    .eyebrow-light {
+      color: var(--gold-light);
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+    }
+
+    h2 {
+      font-size: clamp(38px, 4.5vw, 56px);
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      color: var(--navy-deep);
+      margin-bottom: 20px;
+    }
+
+    h2 em {
+      color: var(--gold-deep);
+      font-style: italic;
+    }
+
+    .regal-crest-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      width: 240px;
+      margin: 26px auto;
+    }
+
+    .regal-crest-divider span {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+    }
+
+    .regal-crest-divider i {
+      width: 6px;
+      height: 6px;
+      border: 1px solid var(--gold-primary);
+      transform: rotate(45deg);
+      display: block;
+    }
+
+    /* ==========================================================================
+       4. REFINED PILL & SOFT-RADIUS BUTTONS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 52px;
+      padding: 0 34px;
+      border: 1px solid rgba(245, 232, 199, 0.4);
+      background: var(--gold-gradient);
+      color: var(--obsidian);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.4s var(--ease-silk), box-shadow 0.4s var(--ease-silk), filter 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(212, 178, 106, 0.32);
+      filter: brightness(1.04);
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--gold-light);
+      border: 1px solid rgba(239, 224, 185, 0.42);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(212, 178, 106, 0.14);
+      border-color: var(--gold-light);
+      color: #FFFFFF;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    /* ==========================================================================
+       5. SYMMETRICAL GLASS NAVIGATION
+       ========================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      color: var(--ivory);
+      border-bottom: 1px solid rgba(239, 224, 185, 0.12);
+      background: rgba(8, 20, 36, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: background 0.4s ease, border-color 0.4s ease;
+    }
+
+    .site-header.scrolled {
+      background: rgba(5, 11, 20, 0.92);
+      border-bottom-color: rgba(212, 178, 106, 0.24);
+    }
+
+    .nav-inner {
+      min-height: 84px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 20px;
+      transition: min-height 0.35s ease;
+    }
+
+    .site-header.scrolled .nav-inner {
+      min-height: 70px;
+    }
+
+    .nav-group-left {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-group-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 32px;
+    }
+
+    .nav-links-item {
+      color: rgba(244, 240, 232, 0.78);
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links-item:hover {
+      color: var(--gold-light);
+    }
+
+    .brand-center {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      color: var(--ivory);
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      margin-top: 4px;
+      color: var(--gold-light);
+      font-size: 7.5px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    .nav-pill-cta {
+      padding: 9px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 178, 106, 0.45);
+      color: var(--gold-light);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+    }
+
+    .nav-pill-cta:hover {
+      background: rgba(212, 178, 106, 0.15);
+      border-color: var(--gold-light);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--line-gold);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ivory);
+      padding: 8px 16px;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+    }
+
+    /* ==========================================================================
+       6. CENTERED SYMMETRICAL HERO SECTION
+       ========================================================================== */
+    .hero {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 100vh;
+      padding: 156px 0 112px;
+      overflow: hidden;
+      color: var(--ivory);
+      background:
+        radial-gradient(circle at 50% 42%, rgba(28, 62, 102, 0.55) 0%, rgba(8, 20, 36, 0) 60%),
+        linear-gradient(180deg, #050B14 0%, #0A192E 52%, #081424 100%);
+    }
+
+    /* Soft Concentric Celestial Halo Behind Centered Crest */
+    .hero-halo {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(88vw, 760px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 1px solid rgba(239, 224, 185, 0.08);
+      box-shadow:
+        inset 0 0 80px rgba(212, 178, 106, 0.05),
+        0 0 0 60px rgba(239, 224, 185, 0.025),
+        0 0 0 130px rgba(239, 224, 185, 0.015);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Centered Jewel Crest Emblem (Zero Images) */
+    .hero-crest {
+      position: relative;
+      width: 128px;
+      height: 128px;
+      margin-bottom: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid rgba(239, 224, 185, 0.45);
+      background: radial-gradient(circle at 50% 30%, rgba(28, 60, 96, 0.85), rgba(6, 15, 28, 0.96));
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.4),
+        inset 0 0 0 6px rgba(239, 224, 185, 0.04),
+        inset 0 0 0 7px rgba(239, 224, 185, 0.16);
+    }
+
+    .hero-crest svg {
+      position: absolute;
+      inset: 8px;
+      width: calc(100% - 16px);
+      height: calc(100% - 16px);
+      animation: gentleRotate 80s linear infinite;
+    }
+
+    @keyframes gentleRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .hero-crest-monogram {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-display);
+      font-size: 28px;
+      letter-spacing: 0.08em;
+      color: var(--gold-light);
+    }
+
+    .hero .eyebrow {
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: clamp(46px, 6.2vw, 80px);
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+      color: var(--ivory);
+    }
+
+    h1 em {
+      font-style: italic;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      padding-right: 4px;
+    }
+
+    .hero-description {
+      max-width: 580px;
+      margin: 0 auto 38px;
+      color: rgba(244, 240, 232, 0.74);
+      font-size: 15.5px;
+      font-weight: 300;
+      line-height: 1.9;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    /* ==========================================================================
+       7. SYMMETRICAL CREDIBILITY STRIP
+       ========================================================================== */
+    .proof-strip {
+      background: var(--ivory);
+      border-bottom: 1px solid var(--stone);
+    }
+
+    .proof-inner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 28px 0;
+    }
+
+    .proof-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 12px 24px;
+      border-right: 1px solid #DFD8CA;
+    }
+
+    .proof-item:last-child {
+      border-right: none;
+    }
+
+    .proof-icon {
+      color: var(--gold-deep);
+      font-family: var(--font-serif);
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .proof-item strong {
+      color: var(--navy-deep);
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .proof-item span:last-child {
+      color: var(--slate-muted);
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       8. CENTERED EDITORIAL PHILOSOPHY
+       ========================================================================== */
+    .intro-section {
+      padding: 132px 0;
+      background: var(--paper);
+      text-align: center;
+    }
+
+    .intro-centered {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .intro-centered .eyebrow {
+      margin-bottom: 20px;
+    }
+
+    .intro-copy {
+      color: var(--slate-muted);
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 2;
+      margin-top: 22px;
+    }
+
+    .intro-signature {
+      margin-top: 32px;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-style: italic;
+      color: var(--navy-deep);
+    }
+
+    /* ==========================================================================
+       9. SYMMETRICAL COLLECTION SHOWCASE (Smooth Rounded Cards)
+       ========================================================================== */
+    .collection-section {
+      padding: 124px 0 136px;
+      background: var(--ivory);
+      border-top: 1px solid var(--stone);
+      border-bottom: 1px solid var(--stone);
+    }
+
+    .section-heading-centered {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 64px;
+    }
+
+    .section-heading-centered .eyebrow {
+      margin-bottom: 18px;
+    }
+
+    .section-heading-centered p {
+      color: var(--slate-muted);
+      font-size: 14.5px;
+      font-weight: 300;
+      line-height: 1.85;
+    }
+
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .collection-card {
+      position: relative;
+      min-height: 490px;
+      padding: 40px 32px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: linear-gradient(165deg, var(--navy-rich) 0%, var(--navy-deep) 100%);
+      color: var(--ivory);
+      border: 1px solid rgba(212, 178, 106, 0.24);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      justify-content: space-between;
+      transition: transform 0.5s var(--ease-silk), box-shadow 0.5s var(--ease-silk), border-color 0.4s ease;
+    }
+
+    .collection-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--gold-light);
+      box-shadow: 0 32px 64px rgba(8, 20, 36, 0.28);
+    }
+
+    /* Soft Centered Radial Glow Inside Card */
+    .collection-card::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 178, 106, 0.14) 0%, transparent 70%);
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+
+    .card-header {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-number {
+      color: var(--gold-light);
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.24em;
+    }
+
+    .card-badge {
+      font-size: 8.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(239, 224, 185, 0.32);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--gold-light);
+    }
+
+    /* Centered Geometric Emblem per Card */
+    .card-emblem {
+      position: relative;
+      z-index: 1;
+      width: 76px;
+      height: 76px;
+      margin: 24px auto;
+      border-radius: 50%;
+      border: 1px solid rgba(239, 224, 185, 0.3);
+      display: grid;
+      place-items: center;
+      color: var(--gold-light);
+      font-family: var(--font-serif);
+      font-size: 26px;
+      background: rgba(8, 20, 36, 0.45);
+      box-shadow: inset 0 0 0 5px rgba(239, 224, 185, 0.03);
+    }
+
+    .card-body {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+    }
+
+    .card-kicker {
+      margin-bottom: 8px;
+      color: var(--gold-primary);
+      font-size: 8.5px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    .collection-card h3 {
+      margin-bottom: 14px;
+      color: var(--ivory);
+      font-size: 32px;
+      line-height: 1.12;
+    }
+
+    .collection-card p {
+      margin-bottom: 24px;
+      color: rgba(244, 240, 232, 0.72);
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    .card-specs {
+      border-top: 1px solid rgba(239, 224, 185, 0.14);
+      padding-top: 16px;
+      margin-bottom: 22px;
+      font-size: 11px;
+      color: var(--slate-light);
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .card-specs strong {
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(239, 224, 185, 0.35);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--gold-light);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .card-link:hover {
+      background: var(--gold-primary);
+      border-color: var(--gold-primary);
+      color: var(--obsidian);
+    }
+
+    /* ==========================================================================
+       10. ROYAL BRAND STATEMENT (Centered Velvet Navy)
+       ========================================================================== */
+    .statement-section {
+      position: relative;
+      padding: 132px 0;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(24, 52, 86, 0.6) 0%, rgba(8, 20, 36, 1) 75%);
+      color: var(--ivory);
+      text-align: center;
+    }
+
+    .statement-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .statement-inner h2 {
+      margin: 22px auto;
+      color: var(--ivory);
+      font-size: clamp(38px, 4.8vw, 60px);
+    }
+
+    .statement-inner h2 em {
+      color: var(--gold-light);
+    }
+
+    .statement-inner p {
+      max-width: 580px;
+      margin: 0 auto 38px;
+      color: rgba(244, 240, 232, 0.72);
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.95;
+    }
+
+    /* ==========================================================================
+       11. THE STANDARD / CRAFT PILLARS (Balanced 4-Card Symmetry)
+       ========================================================================== */
+    .details-section {
+      padding: 132px 0;
+      background: var(--paper);
+      text-align: center;
+    }
+
+    .details-header {
+      max-width: 660px;
+      margin: 0 auto 64px;
+    }
+
+    .details-header .eyebrow {
+      margin-bottom: 18px;
+    }
+
+    .details-header p {
+      color: var(--slate-muted);
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.9;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .pillar-card {
+      padding: 36px 26px;
+      border-radius: var(--radius-md);
+      background: var(--ivory);
+      border: 1px solid var(--stone);
+      transition: transform 0.4s var(--ease-silk), border-color 0.3s ease;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold-primary);
+    }
+
+    .pillar-num {
+      display: inline-block;
+      margin-bottom: 14px;
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      color: var(--gold-deep);
+    }
+
+    .pillar-card h3 {
+      font-size: 22px;
+      color: var(--navy-deep);
+      margin-bottom: 10px;
+    }
+
+    .pillar-card p {
+      font-size: 13px;
+      color: var(--slate-muted);
+      line-height: 1.75;
+    }
+
+    /* ==========================================================================
+       12. CENTERED PRIVATE CLIENT CONCIERGE
+       ========================================================================== */
+    .concierge-section {
+      padding: 128px 0;
+      background: linear-gradient(180deg, var(--navy-rich) 0%, var(--navy-deep) 100%);
+      color: var(--ivory);
+      border-top: 1px solid var(--line-gold);
+    }
+
+    .concierge-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 48px;
+    }
+
+    .concierge-header h2 {
+      color: var(--ivory);
+      margin-top: 18px;
+    }
+
+    .concierge-header h2 em {
+      color: var(--gold-light);
+    }
+
+    .concierge-header p {
+      color: rgba(244, 240, 232, 0.72);
+      font-size: 14.5px;
+      font-weight: 300;
+      line-height: 1.9;
+    }
+
+    .salon-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 28px;
+      margin-bottom: 48px;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .salon-bar span {
+      opacity: 0.85;
+    }
+
+    .concierge-card {
+      max-width: 760px;
+      margin: 0 auto;
+      background: rgba(5, 11, 20, 0.85);
+      border: 1px solid rgba(212, 178, 106, 0.28);
+      border-radius: var(--radius-lg);
+      padding: 48px;
+      box-shadow: var(--shadow-royal);
+      backdrop-filter: blur(12px);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-bottom: 28px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      padding-left: 4px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: rgba(14, 33, 58, 0.65);
+      border: 1px solid rgba(212, 178, 106, 0.22);
+      border-radius: var(--radius-sm);
+      color: var(--ivory);
+      padding: 14px 16px;
+      font-size: 13.5px;
+      transition: border-color 0.3s ease, background 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gold-primary);
+      background: rgba(14, 33, 58, 0.95);
+    }
+
+    .status-banner {
+      display: none;
+      margin-top: 24px;
+      padding: 18px 22px;
+      border-radius: var(--radius-sm);
+      background: rgba(212, 178, 106, 0.1);
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-light);
+      font-size: 13.5px;
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    /* ==========================================================================
+       13. CENTERED SYMMETRICAL FOOTER
+       ========================================================================== */
+    footer {
+      padding: 80px 0 36px;
+      color: rgba(244, 240, 232, 0.68);
+      background: var(--obsidian);
+      border-top: 1px solid rgba(239, 224, 185, 0.12);
+      text-align: center;
+    }
+
+    .footer-centered {
+      max-width: 620px;
+      margin: 0 auto 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .footer-centered p {
+      margin-top: 18px;
+      color: rgba(244, 240, 232, 0.52);
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.85;
+    }
+
+    .footer-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 28px;
+      margin-top: 32px;
+    }
+
+    .footer-nav a {
+      font-size: 9.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(244, 240, 232, 0.68);
+      transition: color 0.25s ease;
+    }
+
+    .footer-nav a:hover {
+      color: var(--gold-light);
+    }
+
+    .footer-bottom {
+      padding-top: 28px;
+      border-top: 1px solid rgba(239, 224, 185, 0.1);
+      color: rgba(244, 240, 232, 0.4);
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       14. RESPONSIVE MEDIA QUERIES
+       ========================================================================== */
+    @media (max-width: 980px) {
+      .collection-grid {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+        margin: 0 auto;
+      }
+      .pillars-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .container { width: min(var(--max), calc(100% - 36px)); }
+      .nav-inner {
+        display: flex;
+        justify-content: space-between;
+      }
+      .nav-group-left, .nav-group-right {
+        display: none;
+      }
+      .brand-center {
+        align-items: flex-start;
+        text-align: left;
+      }
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .mobile-drawer.is-open {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 28px 24px;
+        background: var(--obsidian);
+        border-bottom: 1px solid var(--line-gold);
+      }
+      .mobile-drawer a {
+        font-size: 10px;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--ivory);
+      }
+      .proof-inner {
+        grid-template-columns: 1fr;
+        padding: 16px 0;
+      }
+      .proof-item {
+        border-right: none;
+        border-bottom: 1px solid #DFD8CA;
+        padding: 18px 12px;
+      }
+      .proof-item:last-child {
+        border-bottom: none;
+      }
+      .pillars-grid, .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .concierge-card {
+        padding: 32px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================================================================
+       SYMMETRICAL NAVIGATION HEADER
+       ====================================================================== -->
+  <header class="site-header" id="navbar">
+    <div class="container nav-inner">
+      <nav class="nav-group-left" aria-label="Primary Left">
+        <a class="nav-links-item" href="#philosophy">Philosophy</a>
+        <a class="nav-links-item" href="#collection">Collection</a>
+      </nav>
+
+      <a class="brand-center" href="#top" aria-label="Aurelia Vale Home">
+        <span class="brand-name">AURELIA VALE</span>
+        <span class="brand-sub">Sovereign Objects of Distinction</span>
+      </a>
+
+      <div class="nav-group-right">
+        <a class="nav-links-item" href="#craft">The Standard</a>
+        <a class="nav-pill-cta" href="#contact">Private Access</a>
+      </div>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
+        <span>☰</span> Menu
+      </button>
+    </div>
+
+    <nav class="mobile-drawer" id="mobile-nav" aria-label="Mobile Navigation">
+      <a href="#philosophy">Philosophy</a>
+      <a href="#collection">Collection</a>
+      <a href="#craft">The Standard</a>
+      <a href="#contact" style="color: var(--gold-light);">Private Access</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         CENTERED SYMMETRICAL HERO
+         ==================================================================== -->
+    <section class="hero" id="top">
+      <div class="hero-halo" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <!-- Centered Geometric Crest (Zero Images) -->
+        <div class="hero-crest" aria-hidden="true">
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="55" stroke="#D4B26A" stroke-width="0.6" stroke-dasharray="2 4"/>
+            <rect x="24" y="24" width="72" height="72" rx="4" stroke="rgba(239, 224, 185, 0.3)" stroke-width="0.6"/>
+            <rect x="24" y="24" width="72" height="72" rx="4" transform="rotate(45 60 60)" stroke="rgba(212, 178, 106, 0.38)" stroke-width="0.6"/>
+          </svg>
+          <span class="hero-crest-monogram">AV</span>
+        </div>
+
+        <span class="eyebrow eyebrow-light">Est. MCMXXIV &bull; Geneva &amp; London</span>
+
+        <h1>Crafted to be<br /><em>remembered.</em></h1>
+
+        <p class="hero-description">
+          A considered collection of limited-edition artifacts and heirloom instruments for those who command permanence. Thoughtful symmetry, sovereign metals, and a quiet confidence that never needs to announce itself.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn" href="#collection">Discover the Collection</a>
+          <a class="btn btn-outline-light" href="#philosophy">Our Philosophy</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SYMMETRICAL CREDIBILITY STRIP
+         ==================================================================== -->
+    <section class="proof-strip" aria-label="Brand commitments">
+      <div class="container proof-inner">
+        <div class="proof-item">
+          <span class="proof-icon">✧</span>
+          <strong>Considered Provenance</strong>
+          <span>Ethically forged 18k sovereign metals</span>
+        </div>
+        <div class="proof-item">
+          <span class="proof-icon">♢</span>
+          <strong>Micro-Mechanical Mastery</strong>
+          <span>Tolerances calibrated to the micron</span>
+        </div>
+        <div class="proof-item">
+          <span class="proof-icon">∞</span>
+          <strong>Generational Stewardship</strong>
+          <span>Archival ledger &amp; perpetual care</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CENTERED EDITORIAL PHILOSOPHY
+         ==================================================================== -->
+    <section class="intro-section" id="philosophy">
+      <div class="container intro-centered">
+        <span class="eyebrow">01 &bull; The Philosophy</span>
+        <h2>Luxury is not excess.<br />It is <em>intention.</em></h2>
+        <div class="regal-crest-divider">
+          <span></span>
+          <i></i>
+          <span></span>
+        </div>
+        <p class="intro-copy">
+          True refinement does not clamor for attention. We believe the objects you choose to live with should earn their permanence—uniting rare architectural materials with generations of master artisanal discipline so every piece grows more meaningful across centuries.
+        </p>
+        <div class="intro-signature">— The Aurelia Vale Point of View</div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CURATED COLLECTION SHOWCASE
+         ==================================================================== -->
+    <section class="collection-section" id="collection">
+      <div class="container">
+        <div class="section-heading-centered">
+          <span class="eyebrow">02 &bull; Current Allocations</span>
+          <h2>Chosen with <em>purpose.</em></h2>
+          <p>
+            Strictly limited production runs. Each piece is engraved with the patron's insignia prior to final assembly.
+          </p>
+        </div>
+
+        <div class="collection-grid">
+          <!-- Card 01 -->
+          <article class="collection-card">
+            <div class="card-header">
+              <span class="card-number">EDITION I</span>
+              <span class="card-badge">25 Pieces Worldwide</span>
+            </div>
+
+            <div class="card-emblem" aria-hidden="true">✧</div>
+
+            <div class="card-body">
+              <div class="card-kicker">Celestial Horology</div>
+              <h3>The Meridian</h3>
+              <p>Manual-wind desk chronometer housed in 18k champagne gold and deep royal enamel with a 120-hour power reserve.</p>
+              <div class="card-specs">
+                <span>Calibre AU-01</span>
+                <span>&bull;</span>
+                <strong>Upon Allocation</strong>
+              </div>
+              <button class="card-link select-edition-btn" data-edition="The Meridian — Chronometer">
+                Request Dossier
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 02 -->
+          <article class="collection-card">
+            <div class="card-header">
+              <span class="card-number">EDITION II</span>
+              <span class="card-badge">50 Pieces Worldwide</span>
+            </div>
+
+            <div class="card-emblem" aria-hidden="true">♢</div>
+
+            <div class="card-body">
+              <div class="card-kicker">Bespoke Instruments</div>
+              <h3>The Sovereign</h3>
+              <p>Guilloché midnight lacquer writing instrument fitted with a hand-ground 21k solid gold nib and locking valet chest.</p>
+              <div class="card-specs">
+                <span>21k Solid Nib</span>
+                <span>&bull;</span>
+                <strong>Upon Allocation</strong>
+              </div>
+              <button class="card-link select-edition-btn" data-edition="The Sovereign — Writing Instrument">
+                Request Dossier
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 03 -->
+          <article class="collection-card">
+            <div class="card-header">
+              <span class="card-number">EDITION III</span>
+              <span class="card-badge">12 Commissions</span>
+            </div>
+
+            <div class="card-emblem" aria-hidden="true">◎</div>
+
+            <div class="card-body">
+              <div class="card-kicker">Private Commissions</div>
+              <h3>The Atelier Edit</h3>
+              <p>One-of-one heirloom artifacts conceived alongside our master horologists and tailored to your personal crest.</p>
+              <div class="card-specs">
+                <span>Bespoke Ledger</span>
+                <span>&bull;</span>
+                <strong>By Appointment</strong>
+              </div>
+              <button class="card-link select-edition-btn" data-edition="The Atelier Edit — Custom Commission">
+                Request Dossier
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ROYAL BRAND STATEMENT
+         ==================================================================== -->
+    <section class="statement-section">
+      <div class="container statement-inner">
+        <span class="eyebrow eyebrow-light">Our Promise</span>
+        <h2>Not made for the moment.<br />Made for <em>permanence.</em></h2>
+        <div class="regal-crest-divider">
+          <span></span>
+          <i></i>
+          <span></span>
+        </div>
+        <p>
+          When deep sapphire meets pure gold, authority needs no introduction. From the first architectural sketch to the final hand-beveled finish, our focus is on substance, integrity, and a presence that endures.
+        </p>
+        <a class="btn btn-outline-light" href="#craft">Explore The Standard</a>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         THE STANDARD / 4 BALANCED PILLARS
+         ==================================================================== -->
+    <section class="details-section" id="craft">
+      <div class="container">
+        <div class="details-header">
+          <span class="eyebrow">03 &bull; The Standard</span>
+          <h2>Details make <em>the difference.</em></h2>
+          <p>
+            True refinement lives in the decisions most overlook. Over 400 hours of hand-finishing go into every release—ensuring weight, balance, and resonance meet an uncompromising sovereign standard.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <span class="pillar-num">I</span>
+            <h3>Purposeful Form</h3>
+            <p>Balanced symmetry and proportion where nothing is added without structural or aesthetic reason.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-num">II</span>
+            <h3>Traceable Metals</h3>
+            <p>In-house smelted 18k champagne gold paired with aerospace-grade brushed titanium.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-num">III</span>
+            <h3>Quiet Confidence</h3>
+            <p>Distinctive artisanal craftsmanship engineered for discretion, never ostentation.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-num">IV</span>
+            <h3>Personal Stewardship</h3>
+            <p>Dedicated private client directors guiding you from initial commission to lifetime care.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CENTERED PRIVATE CLIENT CONCIERGE
+         ==================================================================== -->
+    <section class="concierge-section" id="contact">
+      <div class="container">
+        <div class="concierge-header">
+          <span class="eyebrow eyebrow-light">Private Client Services</span>
+          <h2>Begin a more <em>considered</em> standard.</h2>
+          <p>
+            Acquisitions are conducted exclusively through our private client directors. Submit your credentials below to receive our physical lookbook and current allocation availability.
+          </p>
+        </div>
+
+        <div class="salon-bar">
+          <span>Geneva &bull; Rue du Rhône</span>
+          <span>London &bull; Mayfair Salon</span>
+          <span>New York &bull; Madison Avenue</span>
+        </div>
+
+        <div class="concierge-card">
+          <form id="conciergeForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="fullName">Full Name &amp; Title</label>
+                <input type="text" id="fullName" placeholder="e.g., Alexander Sterling" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Private Email</label>
+                <input type="email" id="email" placeholder="sterling@domain.com" required />
+              </div>
+              <div class="form-group">
+                <label for="editionSelect">Edition of Interest</label>
+                <select id="editionSelect">
+                  <option value="Complete Brand Dossier">Complete Brand Dossier</option>
+                  <option value="The Meridian — Chronometer">The Meridian — Chronometer</option>
+                  <option value="The Sovereign — Writing Instrument">The Sovereign — Writing Instrument</option>
+                  <option value="The Atelier Edit — Custom Commission">The Atelier Edit — Custom Commission</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="salonSelect">Preferred Salon</label>
+                <select id="salonSelect">
+                  <option value="Geneva">Geneva Atelier</option>
+                  <option value="London">London Mayfair</option>
+                  <option value="New York">New York Private Salon</option>
+                  <option value="Virtual">Private Virtual Presentation</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label for="notes">Bespoke Requirements (Optional)</label>
+                <textarea id="notes" rows="3" placeholder="Specify monogram initials, preferred timeline, or custom requests..."></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn" style="width: 100%;">
+              Submit Private Inquiry
+            </button>
+
+            <div id="statusBanner" class="status-banner" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       CENTERED SYMMETRICAL FOOTER
+       ====================================================================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-centered">
+        <a class="brand-center" href="#top">
+          <span class="brand-name">AURELIA VALE</span>
+          <span class="brand-sub">Sovereign Objects of Distinction</span>
+        </a>
+        <p>
+          A considered collection for those who appreciate permanence and quiet authority. Distinct by design. Exceptional by nature.
+        </p>
+        <nav class="footer-nav" aria-label="Footer Navigation">
+          <a href="#philosophy">Philosophy</a>
+          <a href="#collection">Collection</a>
+          <a href="#craft">The Standard</a>
+          <a href="#contact">Private Access</a>
+          <a href="#top">Top ↑</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Aurelia Vale House of Luxury &bull; Designed with Intention &bull; Crafted for Permanence
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       INTERACTIVE JAVASCRIPT
+       ====================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const navbar = document.getElementById('navbar');
+      const menuToggle = document.querySelector('.menu-toggle');
+      const mobileNav = document.getElementById('mobile-nav');
+      const editionSelect = document.getElementById('editionSelect');
+      const editionButtons = document.querySelectorAll('.select-edition-btn');
+      const conciergeForm = document.getElementById('conciergeForm');
+      const statusBanner = document.getElementById('statusBanner');
+
+      // 1. Header scroll transition
+      window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 40);
+      });
+
+      // 2. Mobile navigation drawer
+      menuToggle.addEventListener('click', () => {
+        const isOpen = mobileNav.classList.toggle('is-open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuToggle.querySelector('span').textContent = isOpen ? '×' : '☰';
+      });
+
+      mobileNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileNav.classList.remove('is-open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+          menuToggle.querySelector('span').textContent = '☰';
+        });
+      });
+
+      // 3. Pre-select edition from collection cards
+      editionButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          const edition = button.getAttribute('data-edition');
+          editionSelect.value = edition;
+          document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // 4. Form submission confirmation banner (no alert())
+      conciergeForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('fullName').value.trim();
+        const edition = editionSelect.value;
+
+        statusBanner.style.display = 'block';
+        statusBanner.innerHTML = `
+          <strong>Thank you, ${name}.</strong><br>
+          Your private dossier request regarding <em>${edition}</em> has been registered with our Senior Client Director. Expect discreet correspondence within 24 hours.
+        `;
+        conciergeForm.reset();
+      });
+    });
+  </script>
+</body>
+</html>
