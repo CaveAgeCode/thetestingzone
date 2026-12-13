@@ -1100,32 +1100,527 @@
          CENTERED SYMMETRICAL HERO
          ==================================================================== -->
     <section class="hero" id="top">
-      <div class="hero-halo" aria-hidden="true"></div>
+     <div class="hardback-book-component">
+  <style>
+    .hardback-book-component {
+      --paper: #f7f1e3;
+      --paper-back: #efe6d3;
+      --inside-cover: #e8dcc4;
+      --cover-front: #5c1f19;
+      --cover-back: #4b1813;
+      --gold: #d4af6a;
+      --cover-ink: #f8f1e5;
+      --ink: #1e1b18;
+      --accent: #8b3324;
 
-      <div class="container hero-inner">
-        <!-- Centered Geometric Crest (Zero Images) -->
-        <div class="hero-crest" aria-hidden="true">
-          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="60" cy="60" r="55" stroke="#D4B26A" stroke-width="0.6" stroke-dasharray="2 4"/>
-            <rect x="24" y="24" width="72" height="72" rx="4" stroke="rgba(239, 224, 185, 0.3)" stroke-width="0.6"/>
-            <rect x="24" y="24" width="72" height="72" rx="4" transform="rotate(45 60 60)" stroke="rgba(212, 178, 106, 0.38)" stroke-width="0.6"/>
-          </svg>
-          <span class="hero-crest-monogram">AV</span>
-        </div>
+      --page-w: min(430px, 43vw);
+      --page-h: min(470px, 70vh);
+      --board-overhang: 10px;
 
-        <span class="eyebrow eyebrow-light">Est. MCMXXIV &bull; Geneva &amp; London</span>
+      /* Scroll distance per stage */
+      --open-vh: 180vh;
+      --vh-per-turn: 100vh;
+      --close-vh: 180vh;
 
-        <h1>Crafted to be<br /><em>remembered.</em></h1>
+      /* Easing curves */
+      --flip-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+      --open-flip-ease: ease-in-out;
+      --close-flip-ease: ease-in-out;
+      --center-ease: ease-in-out;
 
-        <p class="hero-description">
-          A considered collection of limited-edition artifacts and heirloom instruments for those who command permanence. Thoughtful symmetry, sovereign metals, and a quiet confidence that never needs to announce itself.
-        </p>
+      /* Horizontal offsets (positive = right) */
+      --open-shift-x: calc(var(--page-w) * 0.5);
+      --close-shift-x: calc(var(--page-w) * 1.0);
 
-        <div class="hero-actions">
-          <a class="btn" href="#collection">Discover the Collection</a>
-          <a class="btn btn-outline-light" href="#philosophy">Our Philosophy</a>
-        </div>
+      position: relative;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--cover-ink);
+      timeline-scope: --book-tl;
+    }
+
+    .hardback-book-component,
+    .hardback-book-component *,
+    .hardback-book-component *::before,
+    .hardback-book-component *::after {
+      box-sizing: border-box;
+    }
+
+    .hardback-book-component .book-zone {
+      position: relative;
+      height: calc(var(--open-vh) + (var(--vh-per-turn) * 4) + var(--close-vh));
+      view-timeline-name: --book-tl;
+      view-timeline-axis: block;
+    }
+
+    .hardback-book-component .book-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      perspective: 2200px;
+      pointer-events: none;
+    }
+
+    .hardback-book-component .book-frame {
+      position: relative;
+      width: var(--page-w);
+      height: var(--page-h);
+      display: grid;
+      transform-style: preserve-3d;
+      pointer-events: auto;
+    }
+
+    .hardback-book-component .sheet {
+      grid-area: 1 / 1;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      color: var(--ink);
+    }
+
+    /* Stack order: Front Cover (6) -> Pages 1-4 (5..2) -> Closing Back Cover (1) */
+    .hardback-book-component .sheet:nth-child(1) { z-index: 6; }
+    .hardback-book-component .sheet:nth-child(2) { z-index: 5; }
+    .hardback-book-component .sheet:nth-child(3) { z-index: 4; }
+    .hardback-book-component .sheet:nth-child(4) { z-index: 3; }
+    .hardback-book-component .sheet:nth-child(5) { z-index: 2; }
+    .hardback-book-component .sheet:nth-child(6) { z-index: 1; }
+
+    .hardback-book-component .face {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      background: var(--paper);
+      border-radius: 2px 9px 9px 2px;
+      padding: 1.85rem 2.1rem;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow:
+        inset 16px 0 22px -16px rgba(30, 22, 14, 0.22),
+        0 10px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .hardback-book-component .sheet:not(.sheet--cover) .face {
+      top: var(--board-overhang);
+      right: var(--board-overhang);
+      bottom: var(--board-overhang);
+      left: 0;
+      border-radius: 1px 7px 7px 1px;
+      padding: 1.65rem 1.9rem;
+    }
+
+    .hardback-book-component .face--back {
+      background: var(--paper-back);
+      transform: rotateY(180deg);
+      border-radius: 9px 2px 2px 9px;
+      box-shadow:
+        inset -16px 0 22px -16px rgba(30, 22, 14, 0.22),
+        0 10px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .hardback-book-component .sheet:not(.sheet--cover) .face--back {
+      top: var(--board-overhang);
+      right: var(--board-overhang);
+      bottom: var(--board-overhang);
+      left: 0;
+      border-radius: 7px 1px 1px 7px;
+      padding: 1.65rem 1.9rem;
+    }
+
+    .hardback-book-component .sheet--front-cover .face {
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.22)),
+        var(--cover-front);
+      color: var(--cover-ink);
+      border: 1px solid rgba(212, 175, 106, 0.42);
+      box-shadow:
+        inset 0 0 0 8px rgba(0, 0, 0, 0.14),
+        inset 0 0 0 9px rgba(212, 175, 106, 0.28),
+        inset 18px 0 24px -16px rgba(0, 0, 0, 0.35),
+        0 22px 48px rgba(0, 0, 0, 0.62);
+    }
+
+    .hardback-book-component .sheet--front-cover .face--back {
+      background: var(--inside-cover);
+      color: var(--ink);
+      border: 1px solid rgba(139, 51, 36, 0.2);
+      box-shadow:
+        inset 0 0 0 9px rgba(139, 51, 36, 0.06),
+        inset 0 0 0 10px rgba(212, 175, 106, 0.32),
+        inset -16px 0 22px -16px rgba(30, 22, 14, 0.22),
+        0 16px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .hardback-book-component .sheet--back-cover .face {
+      background: var(--inside-cover);
+      color: var(--ink);
+      border: 1px solid rgba(139, 51, 36, 0.2);
+      box-shadow:
+        inset 0 0 0 9px rgba(139, 51, 36, 0.06),
+        inset 0 0 0 10px rgba(212, 175, 106, 0.32),
+        inset 16px 0 22px -16px rgba(30, 22, 14, 0.22),
+        0 16px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .hardback-book-component .sheet--back-cover .face--back {
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.25)),
+        var(--cover-back);
+      color: var(--cover-ink);
+      border: 1px solid rgba(212, 175, 106, 0.42);
+      box-shadow:
+        inset 0 0 0 8px rgba(0, 0, 0, 0.14),
+        inset 0 0 0 9px rgba(212, 175, 106, 0.28),
+        inset -18px 0 24px -16px rgba(0, 0, 0, 0.35),
+        0 22px 48px rgba(0, 0, 0, 0.62);
+    }
+
+    .hardback-book-component .eyebrow {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .hardback-book-component .sheet--front-cover .face .eyebrow,
+    .hardback-book-component .sheet--back-cover .face--back .eyebrow {
+      color: var(--gold);
+    }
+
+    .hardback-book-component h1,
+    .hardback-book-component h2 {
+      font-size: clamp(1.3rem, 2.2vw, 1.85rem);
+      line-height: 1.2;
+      margin: 0.4rem 0 0;
+    }
+
+    .hardback-book-component p {
+      font-size: 0.98rem;
+      line-height: 1.62;
+      margin: 0;
+    }
+
+    .hardback-book-component .footer {
+      display: flex;
+      justify-content: space-between;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.78rem;
+      opacity: 0.8;
+      border-top: 1px solid currentColor;
+      padding-top: 0.7rem;
+    }
+
+    @keyframes hbFlipLeaf {
+      from {
+        transform: rotateY(0deg);
+      }
+      to {
+        transform: rotateY(-178deg);
+      }
+    }
+
+    @keyframes hbZSheet1 {
+      0%, 49.9% { z-index: 6; }
+      50%, 100%  { z-index: 1; }
+    }
+    @keyframes hbZSheet2 {
+      0%, 49.9% { z-index: 5; }
+      50%, 100%  { z-index: 2; }
+    }
+    @keyframes hbZSheet3 {
+      0%, 49.9% { z-index: 4; }
+      50%, 100%  { z-index: 3; }
+    }
+    @keyframes hbZSheet4 {
+      0%, 49.9% { z-index: 3; }
+      50%, 100%  { z-index: 4; }
+    }
+    @keyframes hbZSheet5 {
+      0%, 49.9% { z-index: 2; }
+      50%, 100%  { z-index: 5; }
+    }
+    @keyframes hbZSheet6 {
+      0%, 64.9% { z-index: 1; }
+      65%, 100%  { z-index: 7; }
+    }
+
+    @keyframes hbHideRightOnClose {
+      0%, 92% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+      }
+    }
+
+    @keyframes hbBookCentering {
+      0% {
+        transform: translateX(0);
+      }
+      24%, 76% {
+        transform: translateX(var(--open-shift-x));
+      }
+      100% {
+        transform: translateX(var(--close-shift-x));
+      }
+    }
+
+    @supports (animation-timeline: view()) {
+      .hardback-book-component .sheet:nth-child(1) .face,
+      .hardback-book-component .sheet:nth-child(2) .face,
+      .hardback-book-component .sheet:nth-child(3) .face,
+      .hardback-book-component .sheet:nth-child(4) .face,
+      .hardback-book-component .sheet:nth-child(5) .face {
+        animation: hbHideRightOnClose linear both;
+        animation-timeline: --book-tl;
+        animation-range: entry 100% exit 0%;
+      }
+
+      .hardback-book-component .book-frame {
+        animation: hbBookCentering var(--center-ease) both;
+        animation-timeline: --book-tl;
+        animation-range: entry 100% exit 0%;
+      }
+
+      .hardback-book-component .sheet:nth-child(1) {
+        animation: hbFlipLeaf var(--open-flip-ease) both, hbZSheet1 steps(1, end) both;
+        animation-timeline: --book-tl;
+        animation-range: entry 100% 24%;
+      }
+
+      .hardback-book-component .sheet:nth-child(2) {
+        animation: hbFlipLeaf var(--flip-ease) both, hbZSheet2 steps(1, end) both;
+        animation-timeline: --book-tl;
+        animation-range: 24% 37%;
+      }
+
+      .hardback-book-component .sheet:nth-child(3) {
+        animation: hbFlipLeaf var(--flip-ease) both, hbZSheet3 steps(1, end) both;
+        animation-timeline: --book-tl;
+        animation-range: 37% 50%;
+      }
+
+      .hardback-book-component .sheet:nth-child(4) {
+        animation: hbFlipLeaf var(--flip-ease) both, hbZSheet4 steps(1, end) both;
+        animation-timeline: --book-tl;
+        animation-range: 50% 63%;
+      }
+
+      .hardback-book-component .sheet:nth-child(5) {
+        animation: hbFlipLeaf var(--flip-ease) both, hbZSheet5 steps(1, end) both;
+        animation-timeline: --book-tl;
+        animation-range: 63% 76%;
+      }
+
+      .hardback-book-component .sheet:nth-child(6) {
+        animation: hbFlipLeaf var(--close-flip-ease) both, hbZSheet6 steps(1, end) both;
+        animation-timeline: --book-tl;
+        animation-range: 76% exit 0%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hardback-book-component {
+        timeline-scope: none;
+      }
+      .hardback-book-component .book-zone {
+        height: auto;
+        view-timeline-name: none;
+      }
+      .hardback-book-component .book-sticky {
+        position: static;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        padding: 2rem 0;
+      }
+      .hardback-book-component .book-frame {
+        display: contents;
+        animation: none !important;
+        transform: none !important;
+      }
+      .hardback-book-component .sheet {
+        width: var(--page-w);
+        height: var(--page-h);
+        animation: none !important;
+        transform: none !important;
+      }
+      .hardback-book-component .face--back {
+        display: none;
+      }
+    }
+  </style>
+
+  <section class="book-zone" aria-label="Interactive hardback book">
+    <div class="book-sticky">
+      <div class="book-frame">
+        <!-- 1. Front Cover -->
+        <article class="sheet sheet--cover sheet--front-cover">
+          <div class="face">
+            <div>
+              <div class="eyebrow">First Edition · Hardcover</div>
+              <h1>The Scrollable Folio</h1>
+            </div>
+            <p>Scroll down to lift the cloth board, reveal the inside cover, and turn four recessed pages.</p>
+            <div class="footer">
+              <span>Hardcover</span>
+              <span>0 / 4</span>
+            </div>
+          </div>
+          <div class="face face--back">
+            <div>
+              <div class="eyebrow">Inside Front Cover</div>
+              <h2>Front Endpaper</h2>
+            </div>
+            <p>Warm endpaper framed with a subtle gold border while inner pages sit tucked inside.</p>
+            <div class="footer">
+              <span>Inside Cover</span>
+              <span>Front</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Page 1 -->
+        <article class="sheet">
+          <div class="face">
+            <div>
+              <div class="eyebrow">Right Leaf · Page 1</div>
+              <h2>Board Overhang</h2>
+            </div>
+            <p>Inner leaves sit slightly smaller than the cover boards along the top, bottom, and outer edge.</p>
+            <div class="footer">
+              <span>Keep scrolling</span>
+              <span>Page 1</span>
+            </div>
+          </div>
+          <div class="face face--back">
+            <div>
+              <div class="eyebrow">Left Leaf · Note 1</div>
+              <h2>Clean Spine Crease</h2>
+            </div>
+            <p>Softened spine shadows avoid bright bands down the middle of turned pages.</p>
+            <div class="footer">
+              <span>Left Leaf</span>
+              <span>verso 1</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Page 2 -->
+        <article class="sheet">
+          <div class="face">
+            <div>
+              <div class="eyebrow">Right Leaf · Page 2</div>
+              <h2>Chapter Two: Craft</h2>
+            </div>
+            <p>Cloth shading and gold rules give the outer boards a bound hardcover feel.</p>
+            <div class="footer">
+              <span>Keep scrolling</span>
+              <span>Page 2</span>
+            </div>
+          </div>
+          <div class="face face--back">
+            <div>
+              <div class="eyebrow">Left Leaf · Note 2</div>
+              <h2>Two-Sided Leaves</h2>
+            </div>
+            <p>Both sides of every inner leaf stay readable as you scroll forward or rewind.</p>
+            <div class="footer">
+              <span>Left Leaf</span>
+              <span>verso 2</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Page 3 -->
+        <article class="sheet">
+          <div class="face">
+            <div>
+              <div class="eyebrow">Right Leaf · Page 3</div>
+              <h2>Chapter Three: Depth</h2>
+            </div>
+            <p>Stepping <code>z-index</code> at mid-turn keeps turned pages stacked in order on the left.</p>
+            <div class="footer">
+              <span>Keep scrolling</span>
+              <span>Page 3</span>
+            </div>
+          </div>
+          <div class="face face--back">
+            <div>
+              <div class="eyebrow">Left Leaf · Note 3</div>
+              <h2>Smooth Rewind</h2>
+            </div>
+            <p>Scrolling upward brings each leaf and board back cleanly.</p>
+            <div class="footer">
+              <span>Left Leaf</span>
+              <span>verso 3</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Page 4 -->
+        <article class="sheet">
+          <div class="face">
+            <div>
+              <div class="eyebrow">Right Leaf · Page 4</div>
+              <h2>Chapter Four: Final Leaf</h2>
+            </div>
+            <p>Once this leaf turns left, the inside back endpaper appears before the book closes.</p>
+            <div class="footer">
+              <span>Almost closed</span>
+              <span>Page 4</span>
+            </div>
+          </div>
+          <div class="face face--back">
+            <div>
+              <div class="eyebrow">Left Leaf · Note 4</div>
+              <h2>Closing Spread</h2>
+            </div>
+            <p>The closing cover is ready to sweep over and slide right as it shuts.</p>
+            <div class="footer">
+              <span>Left Leaf</span>
+              <span>verso 4</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Closing Back Cover -->
+        <article class="sheet sheet--cover sheet--back-cover">
+          <div class="face">
+            <div>
+              <div class="eyebrow">Inside Back Cover</div>
+              <h2>Back Endpaper</h2>
+            </div>
+            <p>Visible as the final sheet turns over, right before the back cover closes and slides right.</p>
+            <div class="footer">
+              <span>Inside Back</span>
+              <span>4 / 4</span>
+            </div>
+          </div>
+          <div class="face face--back">
+            <div>
+              <div class="eyebrow">Back Cover · Hardcover</div>
+              <h2>Back of the Book</h2>
+            </div>
+            <p>The book has closed and slid right—continue scrolling for normal content below.</p>
+            <div class="footer">
+              <span>Back Cover</span>
+              <span>Closed</span>
+            </div>
+          </div>
+        </article>
       </div>
+    </div>
+  </section>
+</div>
     </section>
 
     <!-- ====================================================================
