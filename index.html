@@ -225,9 +225,10 @@
 
     .nav-inner {
       min-height: 84px;
-      display: grid;
+      display: flex;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
+      justify-content: center;
       gap: 20px;
       transition: min-height 0.35s ease;
     }
@@ -1009,7 +1010,7 @@
       .container { width: min(var(--max), calc(100% - 36px)); }
       .nav-inner {
         display: flex;
-        justify-content: space-between;
+        justify-content: center;
       }
       .nav-group-left, .nav-group-right {
         display: none;
@@ -1074,9 +1075,6 @@
   </header>
 
   <main>
-    <!-- ====================================================================
-         CENTERED SYMMETRICAL HERO
-         ==================================================================== -->
     <section class="hero" id="top">
      <div class="hardback-book-component">
   <style>
